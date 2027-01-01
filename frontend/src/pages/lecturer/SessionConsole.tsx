@@ -159,7 +159,6 @@ export default function SessionConsole() {
             <Card title="Check-in closed">
               <p className="text-sm text-slate-600">
                 {phase === 'IN_PROGRESS' && 'The opening window is locked. Late arrivals cannot check in. Open the closing check-in before dismissal.'}
-                {phase === 'END_WINDOW' && 'The closing window has ended. Close the session to finalise attendance.'}
                 {phase === 'CLOSED' && 'This session is closed and statuses are final.'}
               </p>
             </Card>
