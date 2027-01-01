@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: attendance
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/attendance}
+    username: ${SPRING_DATASOURCE_USERNAME:attendance_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:change_me_db_password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:change_me_to_a_random_string_of_at_least_32_chars}
+    expiration-minutes: ${APP_JWT_EXPIRATION_MINUTES:120}
+  biometric:
+    url: ${APP_BIOMETRIC_URL:http://localhost:8001}
+    api-key: ${APP_BIOMETRIC_API_KEY:change_me_internal_api_key}
+  face-threshold: ${APP_FACE_THRESHOLD:0.85}
+  qr-step-seconds: ${APP_QR_STEP_SECONDS:30}
+  admin:
+    email: ${APP_ADMIN_EMAIL:admin@university.edu}
+    password: ${APP_ADMIN_PASSWORD:ChangeMe!12345}
+  cors-origins: ${APP_CORS_ORIGINS:http://localhost:5173}

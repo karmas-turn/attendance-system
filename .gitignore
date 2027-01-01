@@ -1,0 +1,15 @@
+.env
+# Java
+backend/target/
+*.class
+# Python
+__pycache__/
+.venv/
+*.pyc
+# Node
+frontend/node_modules/
+frontend/dist/
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
